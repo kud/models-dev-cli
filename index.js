@@ -120,7 +120,7 @@ const interactiveBlessedMode = async () => {
     ({ default: Fuse } = await import('fuse.js'));
     ({ default: clipboardy } = await import('clipboardy'));
   } catch (e) {
-    throw new Error('Missing blessed dependencies. Install with: npm install blessed fuse.js clipboardy');
+    throw new Error('Missing blessed dependencies. Install with: npm install blessed fuse.js clipboardy', { cause: e });
   }
 
   let models;
@@ -697,36 +697,36 @@ const interactiveTableMode = async () => {
         break;
       }
       case 'p': {
-        const { prov } = await inquirer.prompt([{ name: 'prov', type: 'list', message: 'Provider filter', choices: ['Any', ...providers], default: provider }]);
+        const { prov } = await inquirer.prompt([{ name: 'prov', type: 'select', message: 'Provider filter', choices: ['Any', ...providers], default: provider }]);
         provider = prov;
         page = 0;
         break;
       }
       case 't': {
-        const { val } = await inquirer.prompt([{ name: 'val', type: 'list', message: 'Tool calling filter', choices: ['Any', 'Y', 'N'], default: tool }]);
+        const { val } = await inquirer.prompt([{ name: 'val', type: 'select', message: 'Tool calling filter', choices: ['Any', 'Y', 'N'], default: tool }]);
         tool = val;
         page = 0;
         break;
       }
       case 'r': {
-        const { val } = await inquirer.prompt([{ name: 'val', type: 'list', message: 'Reasoning filter', choices: ['Any', 'Y', 'N'], default: reasoning }]);
+        const { val } = await inquirer.prompt([{ name: 'val', type: 'select', message: 'Reasoning filter', choices: ['Any', 'Y', 'N'], default: reasoning }]);
         reasoning = val;
         page = 0;
         break;
       }
       case 'o': {
-        const { val } = await inquirer.prompt([{ name: 'val', type: 'list', message: 'Sort', choices: ['Default','Input cost asc','Input cost desc','Output cost asc','Output cost desc','Cache read asc','Cache read desc','Context asc','Context desc','Output limit asc','Output limit desc','Release date new','Release date old','Updated new','Updated old','Provider A-Z','Provider Z-A'], default: sort }]);
+        const { val } = await inquirer.prompt([{ name: 'val', type: 'select', message: 'Sort', choices: ['Default','Input cost asc','Input cost desc','Output cost asc','Output cost desc','Cache read asc','Cache read desc','Context asc','Context desc','Output limit asc','Output limit desc','Release date new','Release date old','Updated new','Updated old','Provider A-Z','Provider Z-A'], default: sort }]);
         sort = val;
         break;
       }
       case 'w': {
-        const { val } = await inquirer.prompt([{ name: 'val', type: 'list', message: 'Weights openness', choices: ['Any', 'OPEN', 'CLOSED'], default: weights }]);
+        const { val } = await inquirer.prompt([{ name: 'val', type: 'select', message: 'Weights openness', choices: ['Any', 'OPEN', 'CLOSED'], default: weights }]);
         weights = val;
         page = 0;
         break;
       }
       case 'temp': {
-        const { val } = await inquirer.prompt([{ name: 'val', type: 'list', message: 'Temperature adjustable', choices: ['Any', 'Y', 'N'], default: temperature }]);
+        const { val } = await inquirer.prompt([{ name: 'val', type: 'select', message: 'Temperature adjustable', choices: ['Any', 'Y', 'N'], default: temperature }]);
         temperature = val;
         page = 0;
         break;
@@ -792,7 +792,7 @@ const interactiveTableMode = async () => {
           console.log('Nothing to copy.');
           break;
         }
-        const { mid } = await inquirer.prompt([{ name: 'mid', type: 'list', message: 'Select model to copy ID', choices: pageItems.map(m => ({ name: `${m.provider} | ${m.name} | ${m.id}`, value: m.id })) }]);
+        const { mid } = await inquirer.prompt([{ name: 'mid', type: 'select', message: 'Select model to copy ID', choices: pageItems.map(m => ({ name: `${m.provider} | ${m.name} | ${m.id}`, value: m.id })) }]);
         await clipboardy.write(mid);
         console.log(chalk.green('Copied to clipboard.'));
         await new Promise(r => setTimeout(r, 700));
