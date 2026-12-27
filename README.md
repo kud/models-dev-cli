@@ -10,6 +10,9 @@
 
 </div>
 
+> [!WARNING]
+> **This project is no longer maintained.** I've stopped using it, so it is archived and won't receive fixes. You're welcome to fork it, and the catalogue itself lives on at [models.dev](https://models.dev).
+
 ## Features
 
 - **TUI browser** — split-pane interactive interface powered by Blessed; browse, filter, and inspect models without leaving the terminal
